@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Súper Asados · Menú digital</title>
+<meta name="description" content="Vea el menú de Súper Asados con fotos y precios, y mande su pedido armado por WhatsApp.">
+<meta property="og:title" content="Súper Asados · Menú digital">
+<meta property="og:description" content="Vea el menú con fotos y precios y mande su pedido por WhatsApp. Juigalpa.">
+<meta property="og:image" content="https://digitalnic-studio.github.io/super-asados/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0e0e0e">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&family=Permanent+Marker&display=swap" rel="stylesheet">
+<!--LOCALFONTS-->
+<style>
+:root{color-scheme:dark;--bg:#0e0e0e;--card:#1a1a1a;--line:#2c2c2c;--ink:#f6f1e7;--mute:#b9b2a5;--sun:#f5b800;--fire:#ff6a13;--wa:#25d366}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--bg) repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,255,255,.022) 46px 48px);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+h1,h2,h3,p{margin:0}
+.mk{font-family:"Permanent Marker",cursive;font-weight:400}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.wm{position:fixed;inset:-40%;z-index:60;pointer-events:none;display:flex;flex-wrap:wrap;align-content:flex-start;gap:70px 40px;transform:rotate(-28deg);font:700 28px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;color:rgba(255,255,255,.09);white-space:nowrap}
+.wm b{font-size:60px;color:rgba(255,255,255,.12)}
+.demo{background:var(--sun);color:#111;text-align:center;font:600 14px/1.3 "Barlow Condensed",sans-serif;letter-spacing:.05em;padding:7px 12px}
+</style>
+<div class="wm" id="wm" aria-hidden="true"></div>
+<div class="demo">DEMO CORTA DE MUESTRA · hecha por Digital Nic Studio</div>
+
+<style>
+.top{position:sticky;top:0;z-index:30;background:rgba(14,14,14,.92);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+.top.sc{border-color:var(--line)}
+.brand{display:flex;align-items:center;gap:12px;padding:12px 18px;transition:padding .3s}
+.logo{width:62px;height:62px;border-radius:50%;object-fit:cover;border:3px solid var(--sun);flex:none;background:#000;transition:width .3s,height .3s}
+.top.sc .logo{width:42px;height:42px}
+.top.sc .brand{padding:8px 18px}
+.brand h1{font-size:34px;line-height:1;color:var(--sun);transition:font-size .3s}
+.top.sc .brand h1{font-size:26px}
+.brand p{margin-top:5px;font:600 14px/1 "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.top.sc .brand p{display:none}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:0 18px 10px;max-width:560px;margin:0 auto;scrollbar-width:none}
+.tabs a{flex:none;padding:8px 16px;min-height:42px;display:inline-flex;align-items:center;border-radius:99px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font:600 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;transition:background .25s,color .25s}
+.tabs a.on{background:var(--sun);border-color:var(--sun);color:#111}
+</style>
+<div class="top" id="top">
+  <div class="wrap brand">
+    <img class="logo" src="img/logo.jpg" alt="Logo de Súper Asados">
+    <div><h1 class="mk">Súper Asados</h1><p>Juigalpa · Comida variada</p></div>
+  </div>
+  <nav class="tabs" aria-label="Categorías"><a href="#almuerzo" class="on">Almuerzo</a><a href="#antojitos">Antojitos</a><a href="#ensaladas">Ensaladas</a><a href="#visitenos">Visítenos</a></nav>
+</div>
+
+<style>
+.info{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 14px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);font:600 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.03em;color:var(--ink);text-decoration:none}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--mute)}
+.live .dot{background:var(--wa);box-shadow:0 0 0 0 rgba(37,211,102,.7);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.search{position:relative}
+.search input{width:100%;font:16px Barlow,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px 13px 44px}
+.search svg{position:absolute;left:14px;top:50%;width:20px;height:20px;transform:translateY(-50%);color:var(--mute)}
+.none{display:none;color:var(--mute);padding:18px 0 0}
+</style>
+<div class="wrap">
+  <div class="info">
+    <span class="chip" id="almChip"><span class="dot"></span><span id="almTxt">Almuerzo de 11 a. m. a 3 p. m.</span></span>
+    <span class="chip">Retiro o delivery</span>
+  </div>
+  <label class="search"><span style="position:absolute;left:-9999px">Buscar en el menú</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input id="q" type="search" placeholder="¿Qué se le antoja hoy?" autocomplete="off">
+  </label>
+  <p class="none" id="none">No encontramos ese platillo. Pruebe con otra palabra.</p>
+</div>
+
+<style>
+.hero{position:relative;margin:22px 0 0;border-radius:20px;overflow:hidden;background:#000;isolation:isolate}
+.hero img{display:block;width:100%;aspect-ratio:16/12;object-fit:cover;transform:scale(1.08);animation:zoom 9s ease-out forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.88) 100%)}
+.glow{position:absolute;inset:auto -20% -30% -20%;height:70%;z-index:1;background:radial-gradient(ellipse at 50% 100%,rgba(255,106,19,.55),transparent 65%);mix-blend-mode:screen;animation:flick 3.2s ease-in-out infinite alternate}
+@keyframes flick{0%{opacity:.55}40%{opacity:.85}60%{opacity:.6}100%{opacity:.95}}
+.hcap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:18px}
+.tag{display:inline-block;background:var(--sun);color:#111;font:700 14px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;padding:6px 10px;border-radius:6px;transform:rotate(-2deg)}
+.hero h2{font-size:31px;line-height:1.02;margin:10px 0 4px;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.hrow{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.hrow p{font:600 17px/1.25 "Barlow Condensed",sans-serif;color:#eee}
+.stamp{position:absolute;right:12px;top:12px;z-index:2;width:92px;height:92px;border-radius:50%;background:var(--fire);color:#111;display:grid;place-content:center;text-align:center;line-height:1;box-shadow:inset 0 0 0 4px var(--fire),inset 0 0 0 6px #111;animation:wob 4s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(10deg) scale(1)}50%{transform:rotate(4deg) scale(1.05)}}
+.stamp b{font:700 14px "Barlow Condensed",sans-serif}
+.stamp span{font-size:18px;margin:3px 0}
+.stamp small{font:600 11px "Barlow Condensed",sans-serif}
+.add{border:0;border-radius:99px;padding:11px 18px;min-height:44px;background:var(--sun);color:#111;font:700 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;white-space:nowrap;transition:transform .15s}
+.add:active{transform:scale(.94)}
+.add.ok{background:var(--wa);color:#0a2814}
+</style>
+<section class="wrap sec rv" id="almuerzo" data-s="almuerzo del dia arroz frijoles pollo tostones refresco">
+  <div class="hero">
+    <img src="img/almuerzo.jpg" alt="Almuerzo del día: arroz, frijoles molidos, pico de gallo, tostones y pollo">
+    <div class="glow"></div>
+    <div class="stamp"><b>+ REFRESCO</b><span class="mk">Natural</span><small>con su almuerzo</small></div>
+    <div class="hcap">
+      <span class="tag">HOY EN SÚPER ASADOS</span>
+      <h2 class="mk">Almuerzo del día</h2>
+      <div class="hrow"><p>De 11 a. m. a 3 p. m.<br>Precio por confirmar</p><button class="add" data-add="alm">+ Agregar</button></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sec{scroll-margin-top:130px;padding-top:28px}
+.sh{font:700 30px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--sun);display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.sh::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--line),transparent)}
+.item{padding:18px 0;border-bottom:1px solid var(--line)}
+.item .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.item h3{font:700 28px/1 "Barlow Condensed",sans-serif;letter-spacing:.03em;text-transform:uppercase}
+.price{font-size:27px;line-height:1;color:var(--fire);white-space:nowrap}
+.item p{margin:6px 0 12px;color:var(--mute)}
+.opts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.opt{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 16px;min-height:44px;font:600 16px/1 "Barlow Condensed",sans-serif;transition:all .2s}
+.opt[aria-pressed=true]{border-color:var(--sun);color:#111;background:var(--sun)}
+.opts .add{margin-left:auto}
+.photo{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.photo img{display:block;width:100%;aspect-ratio:292/120;object-fit:cover}
+.photo div{padding:14px 16px 16px}
+.photo h3{font:700 25px/1.05 "Barlow Condensed",sans-serif}
+.photo p{margin:4px 0 12px;color:var(--sun)}
+.pc{font:600 16px "Barlow Condensed",sans-serif;color:var(--mute)}
+</style>
+<main class="wrap">
+  <section class="sec rv" id="antojitos"><h2 class="sh">Antojitos</h2><div id="list"></div></section>
+  <section class="sec rv" id="ensaladas" data-s="ensalada pollo plancha tajadas platano"><h2 class="sh">Ensaladas</h2>
+    <div class="photo">
+      <img src="img/ensalada.jpg" alt="Ensalada con pollo a la plancha y tajadas de plátano">
+      <div><h3>Ensalada con pollo a la plancha</h3><p>Con tajadas de plátano.</p>
+        <div class="opts"><span class="pc">Precio por confirmar</span><button class="add" data-add="ens">+ Agregar</button></div></div>
+    </div>
+  </section>
+</main>
+
+<style>
+.visit{margin-top:34px;border-radius:20px;background:var(--sun);color:#111;padding:22px 20px;position:relative;overflow:hidden}
+.visit h2{font-size:32px;line-height:1}
+.visit p{margin:8px 0 16px;font-weight:500}
+.vbtn{display:flex;gap:10px;flex-wrap:wrap}
+.vbtn a{flex:1 1 100%;display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:48px;border-radius:14px;background:#111;color:var(--sun);text-decoration:none;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.03em}
+.vbtn a.l{background:transparent;border:2px solid #111;color:#111}
+.flame{position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(255,106,19,.55),transparent 70%)}
+.small{color:var(--mute);font-size:13px;margin-top:20px}
+</style>
+<section class="wrap sec rv" id="visitenos">
+  <div class="visit">
+    <div class="flame"></div>
+    <h2 class="mk">Visítenos o pida a domicilio</h2>
+    <p>Juigalpa, Chontales. Pedidos por WhatsApp al 8936 9146.</p>
+    <div class="vbtn">
+      <a href="https://maps.google.com/maps?cid=16308930823855481286" target="_blank" rel="noopener">📍 Cómo llegar</a>
+      <a class="l" href="https://wa.me/50589369146" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+  </div>
+  <p class="small">Esta es una demo corta hecha con platillos de su menú. Los precios del almuerzo y la ensalada se confirman con el negocio.</p>
+</section>
+
+<style>
+footer{text-align:center;padding:30px 18px 10px;color:var(--mute);font-size:14px}
+footer b{display:block;font:700 20px "Barlow Condensed",sans-serif;letter-spacing:.06em;color:var(--ink)}
+</style>
+<footer><b>SÚPER ASADOS · JUIGALPA</b>Menú digital de muestra · Digital Nic Studio</footer>
+
+<style>
+.toast{position:fixed;left:50%;top:18px;z-index:70;transform:translate(-50%,-140%);background:#111;color:var(--ink);border:1px solid var(--sun);border-radius:99px;padding:10px 18px;font:600 16px "Barlow Condensed",sans-serif;letter-spacing:.03em;transition:transform .35s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.toast.on{transform:translate(-50%,0)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.bar.off{transform:translateY(130%)}
+.bar button{display:flex;width:100%;max-width:560px;margin:0 auto;align-items:center;justify-content:space-between;gap:10px;border:0;border-radius:16px;padding:15px 18px;background:var(--fire);color:#111;font:700 19px/1 "Barlow Condensed",sans-serif;letter-spacing:.03em;box-shadow:0 10px 30px rgba(255,106,19,.35)}
+.bar .n{display:inline-block;background:#111;color:var(--fire);border-radius:99px;padding:5px 10px;font-size:16px}
+.bump{animation:bump .45s}
+@keyframes bump{30%{transform:scale(1.35)}}
+</style>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="bar off" id="bar"><button id="openCart"><span><span class="n" id="cnt">0</span>&nbsp; Ver mi pedido</span><span id="sum">C$0</span></button></div>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.sheet.open{opacity:1;visibility:visible}
+.panel{width:100%;max-width:560px;max-height:92vh;overflow-y:auto;background:#151515;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));border-top:4px solid var(--sun);transform:translateY(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.sheet.open .panel{transform:none}
+.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.ph h2{font-size:30px;color:var(--sun)}
+.x{border:0;background:var(--card);width:44px;height:44px;border-radius:50%;font-size:22px}
+.line{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.line .t{flex:1}
+.line .t b{display:block;font:700 19px/1.1 "Barlow Condensed",sans-serif}
+.line .t span{color:var(--mute);font-size:14px}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px}
+.qty output{width:24px;text-align:center;font-weight:600}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 8px}
+.seg button{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);font:700 18px "Barlow Condensed",sans-serif;transition:all .2s}
+.seg button[aria-pressed=true]{background:var(--sun);color:#111;border-color:var(--sun)}
+.panel label{display:block;font:600 15px "Barlow Condensed",sans-serif;letter-spacing:.04em;margin:10px 0 4px;color:var(--mute)}
+.panel input,.panel textarea{width:100%;font:16px Barlow,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+textarea{min-height:64px;resize:vertical}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 4px;font:700 22px "Barlow Condensed",sans-serif}
+.tot span:last-child{color:var(--fire);font-size:30px}
+.tn{color:var(--mute);font-size:13px;margin:0 0 12px}
+.send{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border-radius:14px;background:var(--wa);color:#0a2814;text-decoration:none;font:700 20px "Barlow Condensed",sans-serif;letter-spacing:.03em}
+.send svg{width:24px;height:24px}
+.empty{color:var(--mute);padding:20px 0}
+</style>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Mi pedido">
+  <div class="panel">
+    <div class="ph"><h2 class="mk">Mi pedido</h2><button class="x" id="close" aria-label="Cerrar">×</button></div>
+    <div id="lines"></div>
+    <div class="seg"><button id="mRet" aria-pressed="true">Retiro en el local</button><button id="mDel" aria-pressed="false">Delivery</button></div>
+    <label for="nom">Su nombre</label><input id="nom" autocomplete="name" placeholder="Ej.: María López">
+    <div id="dirBox" hidden><label for="dir">Dirección de entrega</label><input id="dir" autocomplete="street-address" placeholder="Barrio y referencia"></div>
+    <label for="nota">Nota (opcional)</label><textarea id="nota" placeholder="Ej.: sin cebolla, salsa aparte"></textarea>
+    <div class="tot"><span>Total</span><span id="tot">C$0</span></div>
+    <p class="tn" id="tn"></p>
+    <a class="send" id="send" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5 0-1.1.1-3.5-.9-3-1.2-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.7-.1 1.4Z"/></svg>Enviar pedido por WhatsApp</a>
+  </div>
+</div>
+
+<script>
+{
+const WA='50589369146';
+const P={
+  alm:{n:'Almuerzo del día',p:null},
+  que:{n:'Quesadillas',p:120,d:'Tortilla, queso mozzarella derretido, pollo o carne desmenuzada y dos salsas de la casa.',o:['Pollo','Carne'],s:'quesadillas queso mozzarella tortilla pollo carne'},
+  bur:{n:'Burritos',p:130,d:'Tortilla, frijoles molidos, queso rallado, salsa ranchera, pollo o carne.',o:['Pollo','Carne'],s:'burritos tortilla frijoles queso ranchera pollo carne'},
+  ens:{n:'Ensalada con pollo a la plancha',p:null}
+};
+const $=s=>document.querySelector(s);
+const cs=v=>'C$'+v.toLocaleString('es-NI');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const pick={que:'Pollo',bur:'Pollo'};
+let cart=[],mode='Retiro en el local';
+
+$('#wm').innerHTML=Array.from({length:60},(_,i)=>i%3==1?'<b>MUESTRA</b>':'<span>DIGITAL NIC STUDIO</span>').join('');
+
+$('#list').innerHTML=['que','bur'].map(k=>`<article class="item" data-s="${P[k].s}"><div class="row"><h3>${P[k].n}</h3><span class="price mk">${cs(P[k].p)}</span></div><p>${P[k].d}</p><div class="opts" data-k="${k}">${P[k].o.map((o,i)=>`<button class="opt" data-o="${o}" aria-pressed="${i==0}">${o}</button>`).join('')}<button class="add" data-add="${k}">+ Agregar</button></div></article>`).join('');
+
+// Almuerzo disponible ahora (hora de Nicaragua)
+const h=+new Intl.DateTimeFormat('en-US',{hour:'numeric',hour12:false,timeZone:'America/Managua'}).format(new Date());
+if(h>=11&&h<15){$('#almChip').classList.add('live');$('#almTxt').textContent='Almuerzo disponible ahora'}
+
+let tt;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1600)}
+
+document.addEventListener('click',e=>{
+  const o=e.target.closest('.opt');
+  if(o){const k=o.parentNode.dataset.k;pick[k]=o.dataset.o;o.parentNode.querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-pressed',b===o));return}
+  const a=e.target.closest('[data-add]');
+  if(a){add(a.dataset.add);a.classList.add('ok');a.textContent='✓ Agregado';setTimeout(()=>{a.classList.remove('ok');a.textContent='+ Agregar'},1000)}
+});
+
+function add(k,quiet){
+  const v=pick[k]||'';const id=k+v;
+  const f=cart.find(c=>c.id===id);
+  f?f.q++:cart.push({id,k,v,q:1});
+  draw();
+  if(!quiet){toast('Agregado: '+P[k].n+(v?' de '+v.toLowerCase():''));const n=$('#cnt');n.classList.remove('bump');void n.offsetWidth;n.classList.add('bump')}
+}
+function draw(){
+  const n=cart.reduce((s,c)=>s+c.q,0);
+  const sum=cart.reduce((s,c)=>s+(P[c.k].p||0)*c.q,0);
+  const pend=cart.some(c=>P[c.k].p==null);
+  $('#cnt').textContent=n;$('#sum').textContent=cs(sum)+(pend?' +':'');
+  $('#bar').classList.toggle('off',!n);
+  $('#lines').innerHTML=n?cart.map((c,i)=>`<div class="line"><div class="t"><b>${esc(P[c.k].n)}${c.v?' · '+esc(c.v):''}</b><span>${P[c.k].p?cs(P[c.k].p*c.q):'Precio por confirmar'}</span></div><div class="qty"><button data-i="${i}" data-d="-1" aria-label="Quitar uno">−</button><output>${c.q}</output><button data-i="${i}" data-d="1" aria-label="Agregar uno">+</button></div></div>`).join(''):'<p class="empty">Todavía no ha agregado nada.</p>';
+  $('#tot').textContent=cs(sum)+(pend?' +':'');
+  $('#tn').textContent=pend?'El precio del almuerzo o la ensalada lo confirma Súper Asados por WhatsApp.':'';
+  link();
+}
+function link(){
+  const nom=$('#nom').value.trim(),dir=$('#dir').value.trim(),nota=$('#nota').value.trim();
+  const sum=cart.reduce((s,c)=>s+(P[c.k].p||0)*c.q,0);
+  let m='Hola, Súper Asados. Quiero hacer este pedido:\n\n'+cart.map(c=>`• ${c.q} × ${P[c.k].n}${c.v?' ('+c.v+')':''}${P[c.k].p?' — '+cs(P[c.k].p*c.q):''}`).join('\n');
+  m+=`\n\nTotal: ${cs(sum)}${cart.some(c=>P[c.k].p==null)?' + precio por confirmar':''}\nEntrega: ${mode}`;
+  if(nom)m+=`\nNombre: ${nom}`;
+  if(mode==='Delivery'&&dir)m+=`\nDirección: ${dir}`;
+  if(nota)m+=`\nNota: ${nota}`;
+  $('#send').href='https://wa.me/'+WA+'?text='+encodeURIComponent(m);
+}
+$('#lines').addEventListener('click',e=>{
+  const b=e.target.closest('[data-i]');if(!b)return;
+  const c=cart[+b.dataset.i];c.q+=+b.dataset.d;
+  if(c.q<1)cart.splice(+b.dataset.i,1);
+  draw();if(!cart.length)close();
+});
+['#nom','#dir','#nota'].forEach(s=>$(s).addEventListener('input',link));
+function setMode(d){mode=d?'Delivery':'Retiro en el local';$('#mDel').setAttribute('aria-pressed',d);$('#mRet').setAttribute('aria-pressed',!d);$('#dirBox').hidden=!d;link()}
+$('#mRet').onclick=()=>setMode(false);$('#mDel').onclick=()=>setMode(true);
+const sheet=$('#sheet');
+function close(){sheet.classList.remove('open')}
+$('#openCart').onclick=()=>{sheet.classList.add('open');$('#close').focus()};
+$('#close').onclick=close;
+sheet.addEventListener('click',e=>{if(e.target===sheet)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('#send').addEventListener('click',e=>{if(!cart.length)e.preventDefault()});
+
+// Buscador
+const blocks=[...document.querySelectorAll('[data-s]')];
+$('#q').addEventListener('input',e=>{
+  const q=norm(e.target.value.trim());let any=false;
+  blocks.forEach(b=>{const ok=!q||norm(b.dataset.s+' '+b.textContent).includes(q);b.style.display=ok?'':'none';if(ok)any=true});
+  document.querySelectorAll('.sec').forEach(s=>{if(s.id==='antojitos'){const vis=[...s.querySelectorAll('.item')].some(i=>i.style.display!=='none');s.style.display=vis||!q?'':'none'}});
+  $('#none').style.display=any?'none':'block';
+});
+
+// Encabezado compacto, pestañas y animaciones de entrada
+const top=$('#top');
+addEventListener('scroll',()=>top.classList.toggle('sc',scrollY>40),{passive:true});
+const tabs=[...document.querySelectorAll('.tabs a')];
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)tabs.forEach(t=>t.classList.toggle('on',t.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-35% 0px -60% 0px'});
+['almuerzo','antojitos','ensaladas','visitenos'].forEach(id=>io.observe(document.getElementById(id)));
+const ro=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');ro.unobserve(en.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>ro.observe(el));
+
+if(location.search.includes('demo')){document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));add('que',1);add('bur',1);add('alm',1);$('#nom').value='María López';link();if(location.search.includes('cart'))sheet.classList.add('open');if(location.search.includes('toast'))toast('Agregado: Burritos de pollo')}
+draw();
+}
+</script>
+</body>
+</html>
